@@ -1,0 +1,50 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+    modId="${mod_id}"
+    version="${version}"
+    displayName="AssetsAdditions"
+    authors="saiYa"
+    description='''
+Tools for resource pack authors: glowing and translucent textures, rules that react to the world, animated bones, rule based texture swaps and more, for animated and Java models alike.
+'''
+
+[[mixins]]
+    config = "assets_additions.mixins.json"
+
+[[dependencies.assets_additions]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.150,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.assets_additions]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.assets_additions]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7,5)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.assets_additions]]
+    modId="wildfire_gender"
+    type="optional"
+    versionRange="[0,)"
+    ordering="BEFORE"
+    side="CLIENT"
+
+[[dependencies.assets_additions]]
+    modId="azurelib"
+    type="optional"
+    versionRange="[3.2,)"
+    ordering="AFTER"
+    side="CLIENT"

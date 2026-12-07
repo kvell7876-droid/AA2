@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "package": "com.assetsadditions.mixin",
+  "plugin": "com.assetsadditions.PackMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "geckolib.AnimatableTextureReloadMixin",
+    "CapeLayerMixin",
+    "ItemRendererMixin",
+    "ElytraModelMixin",
+    "ElytraLayerMixin",
+    "ElytraSlotLayerMixin",
+    "FgmGenderLayerMixin",
+    "geckolib.AnimatedGlowSafetyMixin",
+    "geckolib.AutoGlowingTextureMixin",
+    "geckolib.GlowKeepBaseMixin",
+    "geckolib.GeoArmorRendererMixin",
+    "geckolib.GeoEntityRendererCitMixin",
+    "geckolib.GeoModelMixin",
+    "geckolib.GeoItemRendererMixin",
+    "geckolib.GeoModelCitMixin",
+    "geckolib.GeoRenderLayerCitMixin",
+    "geckolib.GeoRenderLayersContainerMixin",
+    "azurelib.AzAbstractTextureMixin",
+    "azurelib.AzRendererConfigMixin",
+    "azurelib.GlowKeepBaseAzMixin",
+    "azurelib.AzArmorModelRendererMixin",
+    "azurelib.AzModelRendererMixin",
+    "azurelib.AzAnimatableTextureReloadMixin",
+    "azurelib.AzRendererConfigCitMixin",
+    "azurelib.AzAnimatorCitMixin",
+    "azurelib.AzArmorRendererPipelineMixin"
+  ]
+}
