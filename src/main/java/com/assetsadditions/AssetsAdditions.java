@@ -23,9 +23,10 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 @Mod(value = PackFx.MODID, dist = Dist.CLIENT)
 public final class AssetsAdditions {
 	public AssetsAdditions(IEventBus modBus, ModContainer container) {
-		Engines.register(new GeckoLibEngine(), modBus);
-
 		// Optional engines: their classes are not touched when the mod is missing
+		if (GeckoLibEngine.present())
+			Engines.register(new GeckoLibEngine(), modBus);
+
 		if (com.assetsadditions.azurelib.AzureLibEngine.present())
 			Engines.register(new com.assetsadditions.azurelib.AzureLibEngine(), modBus);
 
@@ -39,7 +40,7 @@ public final class AssetsAdditions {
 		if (FgmCompat.isLoaded())
 			modBus.addListener(EventPriority.HIGHEST, (RegisterCapabilitiesEvent ev) -> FgmArmorConfigs.registerCapabilities(ev));
 
-		PackFx.LOGGER.info("AssetsAdditions {} loaded", container.getModInfo().getVersion());
+		PackFx.LOGGER.info("AssetsAdditions {} loaded, model engines: {}", container.getModInfo().getVersion(), Engines.summary());
 
 		container.registerConfig(ModConfig.Type.CLIENT, PackFxConfig.SPEC);
 		container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new com.assetsadditions.core.gui.PackFxConfigScreen(parent));
