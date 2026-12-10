@@ -44,7 +44,7 @@ public final class PackFxCommand {
 	private static final String REPORT = "logs/assets_additions_report.txt";
 
 	/** Ids ({@code namespace:path}) and file names, which become clickable to copy them */
-	private static final Pattern COPYABLE = Pattern.compile("[a-z0-9_.\\-]+:[a-z0-9_/.\\-]+|[A-Za-z0-9_\\-]+(?:/[A-Za-z0-9_.\\-]+)*\\.(?:png|json|properties|mcmeta)");
+	private static final Pattern COPYABLE = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_/.-]+|[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.(?:png|json|properties|mcmeta)");
 
 	private PackFxCommand() {}
 
@@ -163,10 +163,15 @@ public final class PackFxCommand {
 		problems.addAll(ArmorSets.problems());
 		problems.addAll(TextureCheck.problems());
 
+		// 4h: without an engine every model/animation rule reports a missing file; name the real cause
+		if (Engines.all().isEmpty() && CitRules.ruleCount() > 0)
+			problems.add("no model engine is installed (GeckoLib or AzureLib), rules that replace models, animations and engine textures cannot apply");
+
 		final StringBuilder report = new StringBuilder();
 
 		report.append("AssetsAdditions report, ").append(LocalDateTime.now()).append('\n');
 		report.append("Mod version: ").append(ModList.get().getModContainerById(PackFx.MODID).map(mod -> mod.getModInfo().getVersion().toString()).orElse("?")).append('\n');
+		report.append("Model engines: ").append(Engines.summary()).append('\n'); // 4h
 		report.append("Rename rules loaded: ").append(CitRules.ruleCount()).append('\n');
 		report.append("Female Gender Mod: ").append(FgmCompat.isLoaded() ? (FgmCompat.available() ? "found, supported" : "found, NOT supported") : "not installed").append("\n\n");
 
