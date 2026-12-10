@@ -30,7 +30,7 @@ Tools for resource pack authors: glowing and translucent textures, rules that re
 
 [[dependencies.assets_additions]]
     modId="geckolib"
-    type="required"
+    type="optional"
     versionRange="[4.7,5)"
     ordering="AFTER"
     side="CLIENT"
