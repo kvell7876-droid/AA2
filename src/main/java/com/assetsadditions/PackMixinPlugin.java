@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/** Applies the mixins of an engine only when that engine's mod is installed (AzureLib is optional; GeckoLib's mixins follow the same rule once it is optional too) */
+/** Applies the mixins of an engine only when that engine's mod is installed (both GeckoLib and AzureLib are optional) */
 public final class PackMixinPlugin implements IMixinConfigPlugin {
 	private static final String PREFIX = "com.assetsadditions.mixin.";
 
@@ -21,6 +21,9 @@ public final class PackMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		if (mixinClassName.startsWith(PREFIX + "geckolib."))
+			return loaded("geckolib");
+
 		if (mixinClassName.startsWith(PREFIX + "azurelib."))
 			return loaded("azurelib");
 
