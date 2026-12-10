@@ -15,8 +15,10 @@ import software.bernie.geckolib.cache.texture.GeoAbstractTexture;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
 
-/** GeckoLib (4.x) as a model engine of the addon */
+/** GeckoLib (4.x) as a model engine of the addon. Only loaded when GeckoLib is installed */
 public final class GeckoLibEngine implements Engine {
+	public static final String MODID = "geckolib";
+
 	/** Animated textures after a resource reload (see {@link TextureReloadFix}) */
 	public static final TextureReloadFix TEXTURES = new TextureReloadFix(new TextureReloadFix.Kinds() {
 		@Override
@@ -35,6 +37,10 @@ public final class GeckoLibEngine implements Engine {
 		}
 	});
 
+	public static boolean present() {
+		return ModList.get().isLoaded(MODID);
+	}
+
 	@Override
 	public String name() {
 		return "GeckoLib";
@@ -49,7 +55,7 @@ public final class GeckoLibEngine implements Engine {
 	/** Rename rules need GeckoLib's renderer-aware GeoModel methods (GeckoLib 4.7.3+). Say in the log whether they are there */
 	private static void logSupport() {
 		try {
-			final String version = ModList.get().getModContainerById("geckolib").map(mod -> mod.getModInfo().getVersion().toString()).orElse("unknown");
+			final String version = ModList.get().getModContainerById(MODID).map(mod -> mod.getModInfo().getVersion().toString()).orElse("unknown");
 			boolean renderAware;
 
 			try {
