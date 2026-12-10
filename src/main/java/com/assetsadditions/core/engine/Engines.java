@@ -21,6 +21,23 @@ public final class Engines {
 		return ENGINES;
 	}
 
+	/** The engine names for the startup log and the check report, "none" when no engine is installed */
+	public static String summary() {
+		if (ENGINES.isEmpty())
+			return "none";
+
+		final StringBuilder names = new StringBuilder();
+
+		for (Engine engine : ENGINES) {
+			if (names.length() > 0)
+				names.append(", ");
+
+			names.append(engine.name());
+		}
+
+		return names.toString();
+	}
+
 	public static void onResourcesReloaded() {
 		for (Engine engine : ENGINES)
 			engine.onResourcesReloaded();
